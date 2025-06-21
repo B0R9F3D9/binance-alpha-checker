@@ -15,7 +15,7 @@ import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { INPUT_TYPES } from '@/constants/checker';
 import { useCheckerData } from '@/hooks/useCheckerData';
-import type { InputType } from '@/types/api';
+import type { InputType } from '@/types/checker';
 
 export default function Checker() {
 	const {

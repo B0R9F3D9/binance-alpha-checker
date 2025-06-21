@@ -9,7 +9,8 @@ import {
 	parseOrdersFile,
 	processOrders,
 } from '@/lib/utils/checker';
-import type { Fee, InputType, OrderStatus } from '@/types/api';
+import type { Fee } from '@/types/api/checker';
+import type { InputType, OrderStatus } from '@/types/checker';
 import type { CheckerOrder } from '@/types/checker';
 
 export function useCheckerData() {

@@ -1,7 +1,10 @@
 import axios, { AxiosError } from 'axios';
 import { type NextRequest, NextResponse } from 'next/server';
 
-import type { OrderApiResponse, OrderBinanceResponse } from '@/types/api';
+import type {
+	OrderApiResponse,
+	OrderBinanceResponse,
+} from '@/types/api/checker';
 
 export async function GET(
 	req: NextRequest,

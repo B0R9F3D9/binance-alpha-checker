@@ -8,7 +8,7 @@ import {
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { ORDER_STATUSES } from '@/constants/checker/status';
-import type { OrderStatus } from '@/types/api';
+import type { OrderStatus } from '@/types/checker';
 
 interface StatusFilterProps {
 	statusFilter: Record<OrderStatus, boolean>;
@@ -28,7 +28,7 @@ export function StatusFilter({
 			Object.values(statusFilter).every(Boolean)
 				? 'All'
 				: ORDER_STATUSES.map(
-						status => statusFilter[status.value] && status.label,
+						status => statusFilter[status.value as OrderStatus] && status.label,
 					)
 						.filter(Boolean)
 						.join(', ') || 'None',
@@ -57,7 +57,7 @@ export function StatusFilter({
 				{ORDER_STATUSES.map(status => (
 					<DropdownMenuCheckboxItem
 						key={status.value}
-						checked={statusFilter[status.value]}
+						checked={statusFilter[status.value as OrderStatus]}
 						onSelect={e => e.preventDefault()}
 						onCheckedChange={() => toggleStatusFilter(status.value)}
 					>

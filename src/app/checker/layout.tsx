@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-	title: 'Binance Alpha Checker',
+	title: 'Checker - Binance Alpha',
 };
 
 export default function CheckerLayout({

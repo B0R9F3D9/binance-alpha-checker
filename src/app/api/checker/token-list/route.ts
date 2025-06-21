@@ -1,7 +1,8 @@
 import axios, { AxiosError } from 'axios';
 import { NextResponse } from 'next/server';
 
-import type { ApiResponse, BinanceResponse, Token } from '@/types/api';
+import type { ApiResponse, BinanceResponse } from '@/types/api';
+import type { Token } from '@/types/api/checker';
 
 export async function GET(): Promise<NextResponse<ApiResponse<Token[]>>> {
 	try {

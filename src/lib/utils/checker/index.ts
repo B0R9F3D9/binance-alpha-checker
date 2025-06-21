@@ -1,109 +1,14 @@
 import type { DateRange } from 'react-day-picker';
 import z from 'zod';
 
-import type { Fee, Order, OrderStatus, Token } from '@/types/api';
-import { OrderResponseSchema, OrderSchema } from '@/types/api';
-import type { CheckerOrder, CheckerStats } from '@/types/checker';
-
-// export function processOrders(
-// 	orders: Order[],
-// 	tokens: Token[],
-// 	feeData: Record<string, Fee>,
-// 	statusFilter: OrderStatus[],
-// 	tokenFilter: string[],
-// 	dateFilter: DateRange | undefined,
-// ): CheckerStats {
-// 	const result: CheckerStats = {
-// 		tokens: [],
-// 		orders: [],
-// 		volume: 0,
-// 		fee: 0,
-// 		slippage: 0,
-// 	};
-// 	const dateFrom = new Date(dateFilter?.from || 0).setUTCHours(23, 59, 59);
-// 	const dateTo = new Date(dateFilter?.to || Date.now()).setUTCHours(23, 59, 59);
-
-// 	for (const order of orders) {
-// 		if (statusFilter.length && !statusFilter.includes(order.status)) continue;
-// 		if (order.time < dateFrom || order.time > dateTo) continue;
-
-// 		const tokenData = tokens.find(t => t.alphaId === order.baseAsset);
-// 		if (!tokenData) {
-// 			console.error('Token not found, order:', order);
-// 			continue;
-// 		}
-
-// 		if (tokenFilter.length && !tokenFilter.includes(tokenData.symbol)) continue;
-
-// 		const quantity =
-// 			order.executedQty !== '0' ? order.executedQty : order.origQty;
-// 		const price = order.avgPrice !== '0' ? order.avgPrice : order.price;
-// 		const volume = Number(order.cumQuote);
-// 		const fee =
-// 			-(volume / 100 / 100 / 100) *
-// 			(order.side === 'BUY'
-// 				? feeData[order.symbol].buyerCommission
-// 				: feeData[order.symbol].sellerCommission);
-// 		const orderData: CheckerOrder = {
-// 			symbol: tokenData.symbol,
-// 			tokenIcon: tokenData.iconUrl,
-// 			chainIcon: tokenData.chainIconUrl,
-// 			status: order.status,
-// 			side: order.side,
-// 			price,
-// 			quantity,
-// 			volume,
-// 			time: order.time,
-// 		};
-
-// 		const token = result.tokens.find(t => t.symbol === tokenData.symbol);
-// 		if (token) {
-// 			token.orders.push(orderData);
-// 			token.volume += volume;
-// 			token.fee += fee;
-// 		} else {
-// 			result.tokens.push({
-// 				symbol: tokenData.symbol,
-// 				tokenIcon: tokenData.iconUrl,
-// 				chainIcon: tokenData.chainIconUrl,
-// 				volume,
-// 				fee,
-// 				slippage: 0,
-// 				orders: [orderData],
-// 			});
-// 		}
-
-// 		result.orders.push(orderData);
-// 		result.volume += volume;
-// 		result.fee += fee;
-// 	}
-
-// 	for (const token of result.tokens) {
-// 		// HOTFIX: remove solo orders
-// 		if (token.orders.length < 2) continue;
-// 		// HOTFIX: remove one-side orders
-// 		if (
-// 			token.orders.every(order => order.side === 'BUY') ||
-// 			token.orders.every(order => order.side === 'SELL')
-// 		)
-// 			continue;
-// 		// HOTFIX: remove latest order if previous order is older than 5 days
-// 		if (
-// 			token.orders[0].side === 'SELL' &&
-// 			token.orders[0].time > token.orders[1].time + 5 * 24 * 60 * 60 * 1000
-// 		)
-// 			token.orders.shift();
-
-// 		for (const order of token.orders) {
-// 			if (order.side === 'BUY') token.slippage -= order.volume;
-// 			else token.slippage += order.volume;
-// 		}
-
-// 		result.slippage += token.slippage;
-// 	}
-
-// 	return result;
-// }
+import {
+	type Fee,
+	type Order,
+	OrderResponseSchema,
+	OrderSchema,
+	type Token,
+} from '@/types/api/checker';
+import type { CheckerOrder, CheckerStats, OrderStatus } from '@/types/checker';
 
 function calculateOrderSlippage(orders: CheckerOrder[]): number {
 	// HOTFIX: remove one-side orders
@@ -235,17 +140,4 @@ export async function parseOrdersFile(file: File): Promise<Order[]> {
 		);
 		return [];
 	}
-}
-
-export function formatDateRange(dateRange: DateRange | undefined): string {
-	if (!dateRange?.from || !dateRange?.to) return 'All Time';
-	const from = dateRange.from.toLocaleDateString('en-US', {
-		month: '2-digit',
-		day: '2-digit',
-	});
-	const to = dateRange.to.toLocaleDateString('en-US', {
-		month: '2-digit',
-		day: '2-digit',
-	});
-	return `${from} - ${to}`;
 }

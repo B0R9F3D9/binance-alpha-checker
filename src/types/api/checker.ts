@@ -1,29 +1,8 @@
 import z from 'zod';
 
 import { ORDER_STATUSES } from '@/constants/checker';
-
-export interface ApiResponse<T> {
-	data: T | null;
-	status: number;
-	message: string;
-}
-
-export interface BinanceResponse<T> {
-	code: string;
-	message: string | null;
-	messageDetail: string | null;
-	data: T | null;
-	success: boolean;
-}
-
-export type OrderStatus =
-	| 'FILLED'
-	| 'PARTIALLY_FILLED'
-	| 'EXPIRED'
-	| 'CANCELED'
-	| 'REJECTED';
-
-export type InputType = 'MANUAL' | 'FILE';
+import { ApiResponse, BinanceResponse } from '@/types/api';
+import { OrderStatus } from '@/types/checker';
 
 export interface Order {
 	orderId: string;

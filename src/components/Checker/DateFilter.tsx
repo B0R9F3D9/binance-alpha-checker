@@ -15,7 +15,7 @@ import {
 	SelectValue,
 } from '@/components/ui/select';
 import { DATE_RANGES } from '@/constants/checker/dateRanges';
-import { formatDateRange } from '@/lib/utils/checker';
+import { formatDateRange } from '@/lib/utils';
 
 interface DateFilterProps {
 	dateFilter: DateRange | undefined;
@@ -36,7 +36,6 @@ export function DateFilter({
 					disabled={disabled}
 					className="w-full sm:w-64 mx-auto truncate justify-start"
 				>
-					{/* <CalendarIcon className="mr-2 h-4 w-4 shrink-0" /> */}
 					<p className="truncate">
 						Date Filter:{' '}
 						{DATE_RANGES.find(

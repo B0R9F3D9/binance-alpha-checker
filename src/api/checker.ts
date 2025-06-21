@@ -3,14 +3,14 @@ import { createHash } from 'crypto';
 
 import { DB_NAME, ORDER_STATUSES } from '@/constants/checker';
 import { DatabaseService } from '@/lib/db';
+import type { ApiResponse } from '@/types/api';
 import type {
-	ApiResponse,
 	Fee,
 	Order,
 	OrderApiResponse,
 	Token,
 	UserBaseInfo,
-} from '@/types/api';
+} from '@/types/api/checker';
 
 async function fetchUserBaseInfo(
 	cookie: string,

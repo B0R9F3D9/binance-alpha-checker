@@ -1,5 +1,3 @@
-import type { OrderStatus } from '@/types/api';
-
 export interface CheckerStats {
 	tokens: CheckerToken[];
 	orders: CheckerOrder[];
@@ -30,3 +28,12 @@ export interface CheckerOrder {
 	time: number;
 	status: OrderStatus;
 }
+
+export type OrderStatus =
+	| 'FILLED'
+	| 'PARTIALLY_FILLED'
+	| 'EXPIRED'
+	| 'CANCELED'
+	| 'REJECTED';
+
+export type InputType = 'MANUAL' | 'FILE';
