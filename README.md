@@ -1,7 +1,7 @@
-# [Backfag](https://backfag.vercel.app/) 🚀
+# Binance Alpha Checker 🚀
 
-_Your reliable sidekick for working with Backpack exchange! Streamline your workflow with modern tools and a clean interface._
-<img width="1700" alt="image" src="https://github.com/user-attachments/assets/0ae94cdb-9b15-4903-abd2-28d480b68910" />
+_Your ultimate tool for Binance Alpha statistics! A clean and modern interface to streamline your workflow._
+<img width="1697" alt="image" src="https://github.com/user-attachments/assets/0056754d-8e01-4587-97f4-c6a9da50b542" />
 
 ---
 
