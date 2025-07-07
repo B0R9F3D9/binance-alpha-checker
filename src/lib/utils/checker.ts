@@ -1,13 +1,9 @@
 import type { DateRange } from 'react-day-picker';
 import z from 'zod';
 
-import {
-	type Fee,
-	type Order,
-	OrderResponseSchema,
-	OrderSchema,
-	type Token,
-} from '@/types/api/checker';
+import type { Order } from '@/types/api/checker';
+import { OrderResponseSchema, OrderSchema } from '@/types/api/checker';
+import type { Fee, Token } from '@/types/api/token';
 import type { CheckerOrder, CheckerStats, OrderStatus } from '@/types/checker';
 
 function calculateOrderSlippage(orders: CheckerOrder[]): number {

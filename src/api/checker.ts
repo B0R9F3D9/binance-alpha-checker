@@ -5,10 +5,8 @@ import { DB_NAME, ORDER_STATUSES } from '@/constants/checker';
 import { DatabaseService } from '@/lib/db';
 import type { ApiResponse } from '@/types/api';
 import type {
-	Fee,
 	Order,
 	OrderApiResponse,
-	Token,
 	UserBaseInfo,
 } from '@/types/api/checker';
 
@@ -104,71 +102,5 @@ export async function getOrders(
 	} catch (error) {
 		console.error('Error in getOrderHistory:', error);
 		return [];
-	}
-}
-
-async function fetchTokens(): Promise<Token[]> {
-	const resp = await axios.get<ApiResponse<Token[]>>('/api/checker/token-list');
-	if (resp.status !== 200 || resp.data.status !== 200 || !resp.data.data)
-		throw new Error(resp.data.message || resp.statusText);
-
-	return resp.data.data;
-}
-
-export async function getTokens(): Promise<Record<string, Token>> {
-	try {
-		const db = new DatabaseService(DB_NAME, 'tokenList');
-		const cached = await db.get<{ tokens: Token[]; timestamp: number }>(
-			'tokenList',
-		);
-		if (cached && cached.timestamp > new Date().getTime() - 60 * 60 * 1000)
-			return cached.tokens.reduce(
-				(acc, token) => ({ ...acc, [token.alphaId]: token }),
-				{},
-			);
-
-		const tokens = await fetchTokens();
-		await db.put('tokenList', {
-			tokens,
-			timestamp: new Date().getTime(),
-			id: 'tokenList',
-		});
-		return tokens.reduce(
-			(acc, token) => ({ ...acc, [token.alphaId]: token }),
-			{},
-		);
-	} catch (error) {
-		console.error('Error in getTokens:', error);
-		return {};
-	}
-}
-
-async function fetchFee(symbol: string): Promise<Fee> {
-	const resp = await axios.get<ApiResponse<Fee>>(
-		`/api/checker/get-fee-rate?symbol=${symbol}`,
-	);
-	if (resp.status !== 200 || resp.data.status !== 200 || !resp.data.data)
-		throw new Error(resp.data.message || resp.statusText);
-
-	return resp.data.data;
-}
-
-export async function getFee(symbol: string): Promise<Fee> {
-	try {
-		const db = new DatabaseService(DB_NAME, 'feeRate');
-		const cached = await db.get<{ fee: Fee; timestamp: number }>(symbol);
-		if (cached && cached.timestamp > new Date().getTime() - 60 * 60 * 1000)
-			return cached.fee;
-
-		const fee = await fetchFee(symbol);
-		await db.put(symbol, {
-			fee,
-			timestamp: new Date().getTime(),
-			id: symbol,
-		});
-		return fee;
-	} catch (error) {
-		console.error('Error in getTokens:', error);
-		return { buyerCommission: 0, sellerCommission: 0 };
 	}
 }

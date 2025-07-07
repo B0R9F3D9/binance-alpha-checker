@@ -1,7 +1,8 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { DateRange } from 'react-day-picker';
 
-import { getFee, getOrders, getTokens } from '@/api/checker';
+import { getOrders } from '@/api/checker';
+import { getFee, getTokens } from '@/api/token';
 import { DB_NAME, INPUT_TYPES, ORDER_STATUSES } from '@/constants/checker';
 import {
 	filterOrders,
@@ -9,7 +10,7 @@ import {
 	parseOrdersFile,
 	processOrders,
 } from '@/lib/utils/checker';
-import type { Fee } from '@/types/api/checker';
+import type { Fee } from '@/types/api/token';
 import type { InputType, OrderStatus } from '@/types/checker';
 import type { CheckerOrder } from '@/types/checker';
 
@@ -82,6 +83,8 @@ export function useCheckerData() {
 	}, [orders, tokenFilter, statusFilter, dateFilter]);
 
 	const handleCheckData = useCallback(async () => {
+		if (isLoading) return;
+
 		setIsLoading(true);
 		try {
 			if (inputType === INPUT_TYPES.MANUAL && (!cookie || !csrf))
@@ -102,14 +105,17 @@ export function useCheckerData() {
 					),
 				),
 			) as Record<string, Fee>;
+			const tokensMap = Object.fromEntries(
+				tokens.map(token => [token.alphaId, token]),
+			);
 
-			setOrders(formatOrders(orders, tokens, fee));
+			setOrders(formatOrders(orders, tokensMap, fee));
 		} catch (err) {
 			console.error('Error in checkData:', err);
 		} finally {
 			setIsLoading(false);
 		}
-	}, [inputType, cookie, csrf, file]);
+	}, [inputType, cookie, csrf, file, isLoading]);
 
 	const handleClearDatabase = useCallback(async () => {
 		setIsLoading(true);

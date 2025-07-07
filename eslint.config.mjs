@@ -1,21 +1,18 @@
 import { FlatCompat } from '@eslint/eslintrc';
-import { dirname } from 'path';
-import { fileURLToPath } from 'url';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
 
 const compat = new FlatCompat({
-	baseDirectory: __dirname,
+	baseDirectory: import.meta.dirname,
 });
 
+// eslint-disable-next-line import/no-anonymous-default-export
 export default [
-	{ ignores: ['node_modules', 'out', '.next', 'public'] },
+	{
+		ignores: ['node_modules', 'out', '.next', 'public'],
+	},
 	...compat.config({
-		extends: [
-			'next/core-web-vitals',
-			'plugin:@typescript-eslint/recommended',
-			'prettier',
-		],
+		extends: ['next/core-web-vitals', 'next/typescript', 'prettier'],
+		rules: {
+			'@typescript-eslint/no-unused-vars': 'warn',
+		},
 	}),
 ];

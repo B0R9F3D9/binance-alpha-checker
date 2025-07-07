@@ -1,13 +1,25 @@
 import axios, { AxiosError } from 'axios';
-import { NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 
 import type { ApiResponse, BinanceResponse } from '@/types/api';
-import type { Token } from '@/types/api/checker';
+import type { Fee } from '@/types/api/token';
 
-export async function GET(): Promise<NextResponse<ApiResponse<Token[]>>> {
+export async function GET(
+	req: NextRequest,
+): Promise<NextResponse<ApiResponse<Fee>>> {
 	try {
-		const resp = await axios.get<BinanceResponse<Token[]>>(
-			'https://www.binance.com/bapi/defi/v1/public/wallet-direct/buw/wallet/cex/alpha/all/token/list',
+		const params = req.nextUrl.searchParams;
+		const symbol = params.get('symbol');
+		if (!symbol) {
+			return NextResponse.json({
+				status: 400,
+				message: 'symbol not found',
+				data: null,
+			});
+		}
+
+		const resp = await axios.get<BinanceResponse<Fee>>(
+			`https://www.binance.com/bapi/defi/v1/public/alpha-trade/get-fee-rate?symbol=${symbol}`,
 		);
 
 		if (!resp.data.success || resp.data.code !== '000000') {

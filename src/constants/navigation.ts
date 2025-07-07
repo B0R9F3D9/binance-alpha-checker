@@ -2,7 +2,7 @@ export const NAVIGATION = [
 	{
 		href: '/competitions',
 		label: 'Competitions',
-		description: 'Check all available competitions',
+		description: 'Check available competitions',
 		disabled: true,
 	},
 	{
