@@ -64,27 +64,27 @@ export const TOKENS_COLUMNS: ColumnDef<CheckerStats['tokens'][number]>[] = [
 			<ColumnItem>{formatCurrency(row.getValue('volume'))}</ColumnItem>
 		),
 	},
-	{
-		accessorKey: 'slippage',
-		header: ({ column }) => (
-			<Button
-				variant="ghost"
-				onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
-				className="w-full justify-center"
-			>
-				Slippage loss
-				<ArrowUpDown className="ml-2 h-4 w-4" />
-			</Button>
-		),
-		cell: ({ row }) => {
-			const value = row.getValue<number>('slippage');
-			return (
-				<ColumnItem>
-					{(value > 0 ? '+' : '') + formatCurrency(value)}
-				</ColumnItem>
-			);
-		},
-	},
+	// {
+	// 	accessorKey: 'slippage',
+	// 	header: ({ column }) => (
+	// 		<Button
+	// 			variant="ghost"
+	// 			onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
+	// 			className="w-full justify-center"
+	// 		>
+	// 			Slippage loss
+	// 			<ArrowUpDown className="ml-2 h-4 w-4" />
+	// 		</Button>
+	// 	),
+	// 	cell: ({ row }) => {
+	// 		const value = row.getValue<number>('slippage');
+	// 		return (
+	// 			<ColumnItem>
+	// 				{(value > 0 ? '+' : '') + formatCurrency(value)}
+	// 			</ColumnItem>
+	// 		);
+	// 	},
+	// },
 	{
 		accessorKey: 'fee',
 		header: ({ column }) => (

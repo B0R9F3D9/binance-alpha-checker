@@ -49,7 +49,7 @@ async function getUserIdHash(cookie: string, csrf: string): Promise<string> {
 async function fetchOrders(
 	cookie: string,
 	csrf: string,
-	cachedCount: number,
+	lastCachedOrderId?: string,
 ): Promise<Order[]> {
 	let page = 1;
 	const accumulator: Order[] = [];
@@ -60,7 +60,7 @@ async function fetchOrders(
 			{
 				params: {
 					orderStatus: ORDER_STATUSES.map(item => item.value).join(','),
-					limit: 2000,
+					limit: 100,
 					page,
 				},
 				headers: {
@@ -73,10 +73,16 @@ async function fetchOrders(
 		if (resp.status !== 200 || resp.data.status !== 200 || !resp.data.data)
 			throw new Error(resp.data.message || resp.statusText);
 
-		if (resp.data.total === cachedCount) return [];
+		for (const order of resp.data.data) {
+			if (lastCachedOrderId && order.orderId === lastCachedOrderId)
+				return accumulator;
+			accumulator.push(order);
+		}
 
-		accumulator.push(...resp.data.data);
-		if (accumulator.length === resp.data.total) return accumulator;
+		if (accumulator.length === resp.data.total || resp.data.data.length === 0) {
+			return accumulator;
+		}
+
 		page++;
 	}
 }
@@ -88,11 +94,12 @@ export async function getOrders(
 	try {
 		const id = await getUserIdHash(cookie, csrf);
 		const db = new DatabaseService(DB_NAME, 'orderHistory');
-		const cached = await db.get<{ orders: Order[] }>(id);
+		const cachedOrders = (await db.get<{ orders: Order[] }>(id))?.orders || [];
 
-		const orders = await fetchOrders(cookie, csrf, cached?.orders?.length || 0);
-		if (orders.length === 0) return cached?.orders || [];
+		const newOrders = await fetchOrders(cookie, csrf, cachedOrders[0]?.orderId);
+		if (newOrders.length === 0) return cachedOrders;
 		else {
+			const orders = [...cachedOrders, ...newOrders];
 			await db.put(id, {
 				orders,
 				id,

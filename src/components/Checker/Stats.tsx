@@ -15,11 +15,11 @@ export function CheckerStats({ stats, isLoading }: CheckerStatsProps) {
 			value: stats.volume,
 			format: formatCurrency,
 		},
-		{
-			label: 'Loss on slippage',
-			value: stats.slippage,
-			format: (v: number) => (v > 0 ? '+' : '') + formatCurrency(v),
-		},
+		// {
+		// 	label: 'Loss on slippage',
+		// 	value: stats.slippage,
+		// 	format: (v: number) => (v > 0 ? '+' : '') + formatCurrency(v),
+		// },
 		{
 			label: 'Loss on fee',
 			value: stats.fee,
@@ -33,7 +33,7 @@ export function CheckerStats({ stats, isLoading }: CheckerStatsProps) {
 	];
 
 	return (
-		<div className="grid grid-cols-1 sm:grid-cols-4 gap-4 p-4 rounded-lg shadow-md dark:border">
+		<div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-lg shadow-md dark:border">
 			{STATS.map(({ label, value, format }) => (
 				<div key={label} className="text-center">
 					<p className="text-sm">{label}</p>

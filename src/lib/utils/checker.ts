@@ -6,24 +6,24 @@ import { OrderResponseSchema, OrderSchema } from '@/types/api/checker';
 import type { Fee, Token } from '@/types/api/token';
 import type { CheckerOrder, CheckerStats, OrderStatus } from '@/types/checker';
 
-function calculateOrderSlippage(orders: CheckerOrder[]): number {
-	// HOTFIX: remove one-side orders
-	if (
-		orders.every(order => order.side === 'BUY') ||
-		orders.every(order => order.side === 'SELL')
-	)
-		return 0;
+// function calculateOrderSlippage(orders: CheckerOrder[]): number {
+// 	// HOTFIX: remove one-side orders
+// 	if (
+// 		orders.every(order => order.side === 'BUY') ||
+// 		orders.every(order => order.side === 'SELL')
+// 	)
+// 		return 0;
 
-	// HOTFIX: remove latest order if previous order is older than 3 days
-	if (orders[0].time > orders[1].time + 3 * 24 * 60 * 60 * 1000) orders.shift();
+// 	// HOTFIX: remove latest order if previous order is older than 3 days
+// 	if (orders[0].time > orders[1].time + 3 * 24 * 60 * 60 * 1000) orders.shift();
 
-	let slippage = 0;
-	for (const order of orders) {
-		if (order.side === 'BUY') slippage -= order.volume;
-		else slippage += order.volume;
-	}
-	return slippage;
-}
+// 	let slippage = 0;
+// 	for (const order of orders) {
+// 		if (order.side === 'BUY') slippage -= order.volume;
+// 		else slippage += order.volume;
+// 	}
+// 	return slippage;
+// }
 
 export function processOrders(orders: CheckerOrder[]): CheckerStats {
 	const result: CheckerStats = {
@@ -31,7 +31,7 @@ export function processOrders(orders: CheckerOrder[]): CheckerStats {
 		orders,
 		volume: 0,
 		fee: 0,
-		slippage: 0,
+		// slippage: 0,
 	};
 
 	for (const order of orders) {
@@ -47,7 +47,7 @@ export function processOrders(orders: CheckerOrder[]): CheckerStats {
 				chainIcon: order.chainIcon,
 				volume: order.volume,
 				fee: order.fee,
-				slippage: 0,
+				// slippage: 0,
 				orders: [order],
 			});
 		}
@@ -56,10 +56,10 @@ export function processOrders(orders: CheckerOrder[]): CheckerStats {
 		result.fee += order.fee;
 	}
 
-	for (const token of result.tokens) {
-		token.slippage = calculateOrderSlippage(token.orders);
-		result.slippage += token.slippage;
-	}
+	// for (const token of result.tokens) {
+	// 	token.slippage = calculateOrderSlippage(token.orders);
+	// 	result.slippage += token.slippage;
+	// }
 
 	return result;
 }
