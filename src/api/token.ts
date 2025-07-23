@@ -47,7 +47,7 @@ export async function getFee(symbol: string): Promise<Fee> {
 	try {
 		const db = new DatabaseService(DB_NAME, 'fee');
 		const cached = await db.get<{ fee: Fee; timestamp: number }>(symbol);
-		if (cached && cached.timestamp > new Date().getTime() - 60 * 60 * 1000)
+		if (cached && cached.timestamp > new Date().getTime() - 24 * 60 * 60 * 1000)
 			return cached.fee;
 
 		const fee = await fetchFee(symbol);

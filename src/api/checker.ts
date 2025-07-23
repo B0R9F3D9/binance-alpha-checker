@@ -99,7 +99,7 @@ export async function getOrders(
 		const newOrders = await fetchOrders(cookie, csrf, cachedOrders[0]?.orderId);
 		if (newOrders.length === 0) return cachedOrders;
 		else {
-			const orders = [...cachedOrders, ...newOrders];
+			const orders = [...newOrders, ...cachedOrders];
 			await db.put(id, {
 				orders,
 				id,
