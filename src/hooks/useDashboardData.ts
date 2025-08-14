@@ -43,7 +43,6 @@ export function useDashboardData() {
 		const tokensToFetch = selectedTokens.filter(
 			token => !stats.some(data => data.token.symbol === token.symbol),
 		);
-		console.log({ tokensToFetch });
 		if (tokensToFetch.length === 0) return;
 
 		setIsLoading(true);
