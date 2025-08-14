@@ -3,24 +3,17 @@ import type { DateRange } from 'react-day-picker';
 
 import { getOrders } from '@/api/checker';
 import { getFee, getTokens } from '@/api/token';
-import { DB_NAME, INPUT_TYPES, ORDER_STATUSES } from '@/constants/checker';
-import {
-	filterOrders,
-	formatOrders,
-	parseOrdersFile,
-	processOrders,
-} from '@/lib/utils/checker';
+import { DB_NAME, ORDER_STATUSES } from '@/constants/checker';
+import { filterOrders, formatOrders, processOrders } from '@/lib/utils/checker';
 import type { Fee } from '@/types/api/token';
-import type { InputType, OrderStatus } from '@/types/checker';
-import type { CheckerOrder } from '@/types/checker';
+import type { CheckerOrder, OrderStatus } from '@/types/checker';
 
 export function useCheckerData() {
 	const [isLoading, setIsLoading] = useState(false);
 
-	const [inputType, setInputType] = useState<InputType>(INPUT_TYPES.MANUAL);
 	const [cookie, setCookie] = useState('');
 	const [csrf, setCsrf] = useState('');
-	const [file, setFile] = useState<File | null>(null);
+	const [proxy, setProxy] = useState('');
 
 	const [tokenFilter, setTokenFilter] = useState<Record<string, boolean>>({});
 	const [statusFilter, setStatusFilter] = useState<
@@ -87,15 +80,10 @@ export function useCheckerData() {
 
 		setIsLoading(true);
 		try {
-			if (inputType === INPUT_TYPES.MANUAL && (!cookie || !csrf))
-				throw new Error('No cookie or csrf');
-			else if (inputType === INPUT_TYPES.FILE && !file)
-				throw new Error('No file');
+			if (!cookie || !csrf) throw new Error('No cookie or csrf');
 
 			const [orders, tokens] = await Promise.all([
-				inputType === INPUT_TYPES.FILE && file
-					? parseOrdersFile(file)
-					: getOrders(cookie, csrf),
+				getOrders(cookie, csrf, proxy),
 				getTokens(),
 			]);
 			const fee = Object.fromEntries(
@@ -115,7 +103,7 @@ export function useCheckerData() {
 		} finally {
 			setIsLoading(false);
 		}
-	}, [inputType, cookie, csrf, file, isLoading]);
+	}, [cookie, csrf, proxy, isLoading]);
 
 	const handleClearDatabase = useCallback(async () => {
 		setIsLoading(true);
@@ -142,14 +130,12 @@ export function useCheckerData() {
 
 	return {
 		input: {
-			inputType,
-			setInputType,
 			cookie,
 			setCookie,
 			csrf,
 			setCsrf,
-			file,
-			setFile,
+			proxy,
+			setProxy,
 		},
 		filters: {
 			tokenFilter,

@@ -1,6 +1,3 @@
-import z from 'zod';
-
-import { ORDER_STATUSES } from '@/constants/checker';
 import { ApiResponse, BinanceResponse } from '@/types/api';
 import { OrderStatus } from '@/types/checker';
 
@@ -57,37 +54,3 @@ export type UserBaseInfo = {
 	enterpriseAccount: boolean;
 	subUser: boolean;
 };
-
-export const OrderSchema = z.object({
-	orderId: z.string(),
-	symbol: z.string(),
-	status: z.enum(
-		ORDER_STATUSES.map(order => order.value) as [OrderStatus, ...OrderStatus[]],
-	),
-	clientOrderId: z.string(),
-	price: z.string(),
-	avgPrice: z.string(),
-	origQty: z.string(),
-	executedQty: z.string(),
-	cumQuote: z.string(),
-	timeInForce: z.string(),
-	type: z.string(),
-	side: z.enum(['BUY', 'SELL']),
-	stopPrice: z.string(),
-	origType: z.string(),
-	time: z.number(),
-	updateTime: z.number(),
-	orderListId: z.string(),
-	pageId: z.string(),
-	baseAsset: z.string(),
-	quoteAsset: z.string(),
-});
-
-export const OrderResponseSchema = z.object({
-	code: z.string(),
-	data: z.array(OrderSchema),
-	message: z.string().nullable(),
-	messageDetail: z.string().nullable(),
-	success: z.boolean(),
-	total: z.number(),
-});

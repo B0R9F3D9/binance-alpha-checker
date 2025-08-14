@@ -1,4 +1,4 @@
-import type { OrderStatus } from '@/types/api';
+import type { OrderStatus } from '@/types/checker';
 
 export const ORDER_STATUSES: {
 	value: OrderStatus;

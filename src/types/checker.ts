@@ -3,7 +3,6 @@ export interface CheckerStats {
 	orders: CheckerOrder[];
 	volume: number;
 	fee: number;
-	// slippage: number;
 }
 
 export interface CheckerToken {
@@ -11,7 +10,6 @@ export interface CheckerToken {
 	tokenIcon: string;
 	chainIcon: string;
 	volume: number;
-	// slippage: number;
 	fee: number;
 	orders: CheckerOrder[];
 }
@@ -35,5 +33,3 @@ export type OrderStatus =
 	| 'EXPIRED'
 	| 'CANCELED'
 	| 'REJECTED';
-
-export type InputType = 'MANUAL' | 'FILE';

@@ -1,5 +1,7 @@
 import axios, { AxiosError } from 'axios';
+import { HttpsProxyAgent } from 'https-proxy-agent';
 import { type NextRequest, NextResponse } from 'next/server';
+import { SocksProxyAgent } from 'socks-proxy-agent';
 
 import type {
 	OrderApiResponse,
@@ -20,6 +22,12 @@ export async function GET(
 		const headers = req.headers;
 		const cookie = headers.get('x-cookie');
 		const csrftoken = headers.get('x-csrftoken');
+		const proxy = headers.get('x-proxy');
+		const agent = proxy
+			? proxy.startsWith('socks')
+				? new SocksProxyAgent(proxy)
+				: new HttpsProxyAgent(proxy)
+			: null;
 
 		if (!cookie || !csrftoken) {
 			return NextResponse.json({
@@ -45,6 +53,8 @@ export async function GET(
 					csrftoken,
 					Cookie: cookie,
 				},
+				httpAgent: agent,
+				httpsAgent: agent,
 			},
 		);
 

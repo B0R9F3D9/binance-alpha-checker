@@ -1,9 +1,9 @@
 export const NAVIGATION = [
 	{
-		href: '/competitions',
-		label: 'Competitions',
-		description: 'Check available competitions',
-		disabled: true,
+		href: '/dashboard',
+		label: 'Dashboard',
+		description: 'Check tokens dashboard',
+		disabled: false,
 	},
 	{
 		href: '/checker',

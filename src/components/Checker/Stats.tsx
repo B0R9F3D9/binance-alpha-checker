@@ -15,11 +15,6 @@ export function CheckerStats({ stats, isLoading }: CheckerStatsProps) {
 			value: stats.volume,
 			format: formatCurrency,
 		},
-		// {
-		// 	label: 'Loss on slippage',
-		// 	value: stats.slippage,
-		// 	format: (v: number) => (v > 0 ? '+' : '') + formatCurrency(v),
-		// },
 		{
 			label: 'Loss on fee',
 			value: stats.fee,

@@ -1,5 +1,7 @@
 import axios, { AxiosError } from 'axios';
+import { HttpsProxyAgent } from 'https-proxy-agent';
 import { type NextRequest, NextResponse } from 'next/server';
+import { SocksProxyAgent } from 'socks-proxy-agent';
 
 import type { ApiResponse, BinanceResponse } from '@/types/api';
 import type { UserBaseInfo } from '@/types/api/checker';
@@ -11,6 +13,12 @@ export async function GET(
 		const headers = req.headers;
 		const cookie = headers.get('x-cookie');
 		const csrftoken = headers.get('x-csrftoken');
+		const proxy = headers.get('x-proxy');
+		const agent = proxy
+			? proxy.startsWith('socks')
+				? new SocksProxyAgent(proxy)
+				: new HttpsProxyAgent(proxy)
+			: null;
 
 		const resp = await axios.get<BinanceResponse<UserBaseInfo>>(
 			'https://www.binance.com/bapi/accounts/v1/private/account/get-user-base-info',
@@ -20,6 +28,8 @@ export async function GET(
 					csrftoken,
 					Cookie: cookie,
 				},
+				httpsAgent: agent,
+				httpAgent: agent,
 			},
 		);
 

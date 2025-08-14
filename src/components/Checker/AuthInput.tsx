@@ -46,7 +46,7 @@ export const AuthInput = ({
 			</DialogContent>
 		</Dialog>
 		<Input
-			placeholder={`Paste your ${label.toUpperCase()}`}
+			placeholder={`Paste your ${label}`}
 			value={value.replace(/./g, '*')}
 			onChange={e => onChange(e.target.value)}
 			disabled={disabled}

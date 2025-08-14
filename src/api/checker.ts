@@ -13,6 +13,7 @@ import type {
 async function fetchUserBaseInfo(
 	cookie: string,
 	csrf: string,
+	proxy: string,
 ): Promise<UserBaseInfo> {
 	const resp = await axios.get<ApiResponse<UserBaseInfo>>(
 		'/api/checker/user-base-info',
@@ -20,6 +21,7 @@ async function fetchUserBaseInfo(
 			headers: {
 				'x-cookie': cookie,
 				'x-csrftoken': csrf,
+				'x-proxy': proxy,
 			},
 		},
 	);
@@ -29,7 +31,11 @@ async function fetchUserBaseInfo(
 	return resp.data.data;
 }
 
-async function getUserIdHash(cookie: string, csrf: string): Promise<string> {
+async function getUserIdHash(
+	cookie: string,
+	csrf: string,
+	proxy: string,
+): Promise<string> {
 	const db = new DatabaseService(DB_NAME, 'userIdHash');
 	const cacheKey = [
 		createHash('sha256').update(cookie).digest('hex'),
@@ -38,7 +44,7 @@ async function getUserIdHash(cookie: string, csrf: string): Promise<string> {
 	const cached = await db.get<{ userIdHash: string }>(cacheKey);
 	if (cached) return cached.userIdHash;
 
-	const userBaseInfo = await fetchUserBaseInfo(cookie, csrf);
+	const userBaseInfo = await fetchUserBaseInfo(cookie, csrf, proxy);
 	const userIdHash = createHash('sha256')
 		.update(userBaseInfo.userId)
 		.digest('hex');
@@ -49,6 +55,7 @@ async function getUserIdHash(cookie: string, csrf: string): Promise<string> {
 async function fetchOrders(
 	cookie: string,
 	csrf: string,
+	proxy: string,
 	lastCachedOrderId?: string,
 ): Promise<Order[]> {
 	let page = 1;
@@ -66,6 +73,7 @@ async function fetchOrders(
 				headers: {
 					'x-cookie': cookie,
 					'x-csrftoken': csrf,
+					'x-proxy': proxy,
 				},
 			},
 		);
@@ -90,13 +98,19 @@ async function fetchOrders(
 export async function getOrders(
 	cookie: string,
 	csrf: string,
+	proxy: string,
 ): Promise<Order[]> {
 	try {
-		const id = await getUserIdHash(cookie, csrf);
+		const id = await getUserIdHash(cookie, csrf, proxy);
 		const db = new DatabaseService(DB_NAME, 'orderHistory');
 		const cachedOrders = (await db.get<{ orders: Order[] }>(id))?.orders || [];
 
-		const newOrders = await fetchOrders(cookie, csrf, cachedOrders[0]?.orderId);
+		const newOrders = await fetchOrders(
+			cookie,
+			csrf,
+			proxy,
+			cachedOrders[0]?.orderId,
+		);
 		if (newOrders.length === 0) return cachedOrders;
 		else {
 			const orders = [...newOrders, ...cachedOrders];

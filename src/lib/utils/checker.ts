@@ -1,29 +1,8 @@
 import type { DateRange } from 'react-day-picker';
-import z from 'zod';
 
 import type { Order } from '@/types/api/checker';
-import { OrderResponseSchema, OrderSchema } from '@/types/api/checker';
 import type { Fee, Token } from '@/types/api/token';
 import type { CheckerOrder, CheckerStats, OrderStatus } from '@/types/checker';
-
-// function calculateOrderSlippage(orders: CheckerOrder[]): number {
-// 	// HOTFIX: remove one-side orders
-// 	if (
-// 		orders.every(order => order.side === 'BUY') ||
-// 		orders.every(order => order.side === 'SELL')
-// 	)
-// 		return 0;
-
-// 	// HOTFIX: remove latest order if previous order is older than 3 days
-// 	if (orders[0].time > orders[1].time + 3 * 24 * 60 * 60 * 1000) orders.shift();
-
-// 	let slippage = 0;
-// 	for (const order of orders) {
-// 		if (order.side === 'BUY') slippage -= order.volume;
-// 		else slippage += order.volume;
-// 	}
-// 	return slippage;
-// }
 
 export function processOrders(orders: CheckerOrder[]): CheckerStats {
 	const result: CheckerStats = {
@@ -31,7 +10,6 @@ export function processOrders(orders: CheckerOrder[]): CheckerStats {
 		orders,
 		volume: 0,
 		fee: 0,
-		// slippage: 0,
 	};
 
 	for (const order of orders) {
@@ -47,7 +25,6 @@ export function processOrders(orders: CheckerOrder[]): CheckerStats {
 				chainIcon: order.chainIcon,
 				volume: order.volume,
 				fee: order.fee,
-				// slippage: 0,
 				orders: [order],
 			});
 		}
@@ -55,11 +32,6 @@ export function processOrders(orders: CheckerOrder[]): CheckerStats {
 		result.volume += order.volume;
 		result.fee += order.fee;
 	}
-
-	// for (const token of result.tokens) {
-	// 	token.slippage = calculateOrderSlippage(token.orders);
-	// 	result.slippage += token.slippage;
-	// }
 
 	return result;
 }
@@ -113,27 +85,4 @@ export function formatOrders(
 			time: order.time,
 		};
 	});
-}
-
-export async function parseOrdersFile(file: File): Promise<Order[]> {
-	const fileContent = await file.text();
-	const parsedData = JSON.parse(fileContent);
-
-	const orderResult = z.array(OrderSchema).safeParse(parsedData);
-	const responseResult = OrderResponseSchema.safeParse(parsedData);
-
-	if (orderResult.success) {
-		return orderResult.data;
-	} else if (responseResult.success) {
-		return responseResult.data.data;
-	} else {
-		console.error(
-			'Error in parseOrders',
-			'Order:',
-			orderResult.error,
-			'Response:',
-			responseResult.error,
-		);
-		return [];
-	}
 }
