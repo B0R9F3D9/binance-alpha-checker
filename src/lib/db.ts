@@ -12,12 +12,14 @@ export class DatabaseService extends Dexie {
 		});
 	}
 
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	async get<T extends Record<string, any>>(
 		key: string,
 	): Promise<T | undefined> {
 		return (await this.table(this.tableName).get(key)) as T | undefined;
 	}
 
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	async put<T extends Record<string, any>>(
 		key: string,
 		data: T,
