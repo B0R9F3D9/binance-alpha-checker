@@ -12,6 +12,12 @@ export const NAVIGATION = [
 		disabled: false,
 	},
 	{
+		href: '/captcha',
+		label: 'Captcha Practice',
+		description: 'Practice your slide captcha skills',
+		disabled: false,
+	},
+	{
 		href: '/about',
 		label: 'About',
 		description: 'Learn more about the project',

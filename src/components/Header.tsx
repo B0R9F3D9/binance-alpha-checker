@@ -27,7 +27,7 @@ export default function Header() {
 			<Button
 				variant="outline"
 				size="icon"
-				className="sm:hidden"
+				className="lg:hidden"
 				onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
 			>
 				{isMobileMenuOpen ? (
@@ -38,7 +38,7 @@ export default function Header() {
 				<span className="sr-only">Toggle menu</span>
 			</Button>
 
-			<Link href="/" className="flex items-center gap-2 sm:mr-auto">
+			<Link href="/" className="flex items-center gap-2 lg:mr-auto">
 				<Image
 					src="/binance.png"
 					alt="Binance Alpha Checker"
@@ -55,7 +55,7 @@ export default function Header() {
 				</h1>
 			</Link>
 
-			<nav className="hidden sm:flex gap-4 absolute left-1/2 -translate-x-1/2">
+			<nav className="hidden lg:flex gap-4 absolute left-1/2 -translate-x-1/2">
 				{NAVIGATION.map(link => (
 					<div key={link.href} className="relative inline-block">
 						<Link
@@ -108,7 +108,7 @@ export default function Header() {
 
 			<nav
 				className={twMerge(
-					'absolute top-16 left-0 right-0 bg-secondary p-4 sm:hidden z-10',
+					'absolute top-16 left-0 right-0 bg-secondary p-4 lg:hidden z-10',
 					isMobileMenuOpen
 						? 'animate-slide-down block'
 						: 'animate-slide-up hidden',
