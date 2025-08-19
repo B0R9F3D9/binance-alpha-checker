@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 export const useCaptchaData = () => {
+	const [isLoading, setIsLoading] = useState(false);
 	const [startTime, setStartTime] = useState(0);
 	const [tookTime, setTookTime] = useState(0);
 	const [captchaImage, setCaptchaImage] = useState('');
@@ -14,6 +15,8 @@ export const useCaptchaData = () => {
 	const fetchImage = useCallback(async () => {
 		setTookTime(0);
 		setPosition(0);
+		setIsDragging(false);
+		setIsLoading(true);
 
 		try {
 			const response = await fetch('/api/captcha/image');
@@ -26,6 +29,8 @@ export const useCaptchaData = () => {
 			return () => URL.revokeObjectURL(blobUrl);
 		} catch (error) {
 			console.error('Error:', error);
+		} finally {
+			setIsLoading(false);
 		}
 	}, []);
 
@@ -105,6 +110,7 @@ export const useCaptchaData = () => {
 	}, [handleMouseMove, handleTouchMove, endDrag]);
 
 	return {
+		isLoading,
 		tookTime,
 		captchaImage,
 		fetchImage,

@@ -1,12 +1,13 @@
 'use client';
 
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Loader2 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { useCaptchaData } from '@/hooks/useCaptchaData';
 
 export default function Captcha() {
 	const {
+		isLoading,
 		tookTime,
 		captchaImage,
 		fetchImage,
@@ -23,28 +24,34 @@ export default function Captcha() {
 			<div className="w-full max-w-4xl rounded-xl shadow-xl p-6 flex flex-col gap-4 dark:border dark:border-secondary">
 				<h1 className="text-2xl mx-auto font-medium">Captcha Practice</h1>
 
-				<div
-					ref={containerRef}
-					className="block mx-auto mb-4 relative h-48 w-[310px] overflow-hidden touch-none"
-					style={{
-						backgroundPositionX: '-60px',
-						backgroundImage: `url(${captchaImage})`,
-					}}
-				>
+				{isLoading ? (
+					<div className="flex items-center justify-center h-48 w-full">
+						<Loader2 className="animate-spin text-2xl" />
+					</div>
+				) : (
 					<div
-						ref={sliderRef}
-						className="box-border mx-auto mb-4 absolute h-48 w-[60px] touch-none select-none"
-						onMouseDown={handleMouseDown}
-						onTouchStart={handleTouchStart}
+						ref={containerRef}
+						className="block mx-auto mb-4 relative h-48 w-[310px] overflow-hidden touch-none"
 						style={{
-							cursor: isDragging ? 'grabbing' : 'grab',
-							left: position + 'px',
+							backgroundPositionX: '-60px',
 							backgroundImage: `url(${captchaImage})`,
-							animation:
-								'0.3s ease-out 0s 1 normal both running SlideShowAnimation',
 						}}
-					/>
-				</div>
+					>
+						<div
+							ref={sliderRef}
+							className="box-border mx-auto mb-4 absolute h-48 w-[60px] touch-none select-none"
+							onMouseDown={handleMouseDown}
+							onTouchStart={handleTouchStart}
+							style={{
+								cursor: isDragging ? 'grabbing' : 'grab',
+								left: position + 'px',
+								backgroundImage: `url(${captchaImage})`,
+								animation:
+									'0.3s ease-out 0s 1 normal both running SlideShowAnimation',
+							}}
+						/>
+					</div>
+				)}
 
 				<div
 					ref={containerRef}
@@ -69,7 +76,7 @@ export default function Captcha() {
 					className="mx-auto"
 					variant="outline"
 					onClick={fetchImage}
-					disabled={isDragging}
+					disabled={isDragging || isLoading}
 				>
 					New Captcha
 				</Button>
